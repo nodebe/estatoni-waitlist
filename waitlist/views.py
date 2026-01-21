@@ -47,6 +47,10 @@ def send_welcome_email(entry, request):
         return False
 
 
+def lead_view(request):
+    return render(request, "waitlist/lead.html")
+
+
 @require_http_methods(["GET", "POST"])
 def waitlist_view(request):
     """Handle both landing page display and form submission"""

@@ -1,0 +1,159 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Make money investing in real estate even if you earn less than N100K monthly. Join Estatoni waitlist now.">
+  <title>Make Money in Real Estate - Estatoni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'waitlist/css/lead.css' %}">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1 class="main-headline">
+        BUILD WEALTH INVESTING IN REAL ESTATE <span class="highlight">EVEN IF YOU EARN LESS THAN ₦100K MONTHLY</span>
+      </h1>
+    </div>
+
+    <!-- Video Section -->
+    <div class="video-section">
+      <p class="sub-headline" align="center">WATCH THIS 2-MIN VIDEO</p>
+      <div class="video-wrapper" id="videoWrapper">
+        <video id="estatoniVideo" width="320" height="240" controlslist="nodownload">
+          <source src="{% static 'assets/videos/investing.mp4' %}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="video-overlay" id="videoOverlay">
+          <div class="play-button" id="playButton">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <p class="video-credits">
+        <a href="https://www.instagram.com/p/DRzh9TLjGQN/" target="_blank" rel="noopener noreferrer">Credits: To be quite honest podcast</a>
+      </p>
+      <a href="{% url 'waitlist:index' %}" class="cta-button">JOIN THE WAITLIST NOW</a>
+    </div>
+
+    <!-- Benefits Section -->
+    <div class="benefits-section">
+      <h2 class="benefits-title">WHAT YOU'LL GET:</h2>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">✓</div>
+        <p class="benefit-text">
+          <strong>A single platform</strong> where you can grow with your good friends, family, and colleagues
+        </p>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">✓</div>
+        <p class="benefit-text">
+          You don't just join money together, <strong>you also watch the money grow with very good annual rates</strong>
+        </p>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">✓</div>
+        <p class="benefit-text">
+          Your contributions are <strong>tied to real estate ownership</strong> not just random savings
+        </p>
+      </div>
+
+      <div class="benefit-item">
+        <div class="benefit-icon">✓</div>
+        <p class="benefit-text">
+          You don't fear or worry about any <strong>property wahala (problem)</strong>, as all properties on the platform, just for you, will be verified and fully approved by relevant authorities eg FCDA. <strong>No land wahala. No running around. No guessing.</strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- CTA Button 1 -->
+    <a href="{% url 'waitlist:index' %}" class="cta-button">JOIN THE WAITLIST NOW</a>
+
+    <!-- Features Section -->
+    <div class="features-section">
+      <p class="features-intro">With Estatoni, you get to do:</p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-value">₦20K</div>
+          <p class="feature-label">As low as ₦20K monthly contribution towards building wealth</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-value">2 → 5</div>
+          <p class="feature-label">Members per group to keep it organised (great for couples, friends, family members, and colleagues)</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-value">12 → 24</div>
+          <p class="feature-label">Months to ownership (Your wealth is built under your full watch)</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-value">100%</div>
+          <p class="feature-label">Invest only in fully verified properties (We handle approvals, paperwork, and processes for you)</p>
+        </div>
+      </div>
+
+      <div class="features-note">
+        You focus on contributing.
+        <span class="features-note-highlight">We handle the real estate.</span>
+      </div>
+    </div>
+
+    <!-- CTA Button 2 -->
+    <a href="{% url 'waitlist:index' %}" class="cta-button">JOIN THE WAITLIST NOW</a>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 Estatoni. Building wealth through community.</p>
+  </footer>
+
+  <script>
+    // Video play functionality
+    const video = document.getElementById('estatoniVideo');
+    const videoWrapper = document.getElementById('videoWrapper');
+    const playButton = document.getElementById('playButton');
+    const videoOverlay = document.getElementById('videoOverlay');
+
+    function togglePlay() {
+      if (video.paused) {
+        video.play();
+        videoWrapper.classList.add('playing');
+      } else {
+        video.pause();
+        videoWrapper.classList.remove('playing');
+      }
+    }
+
+    playButton.addEventListener('click', togglePlay);
+    videoWrapper.addEventListener('click', function(e) {
+      if (e.target === video) {
+        togglePlay();
+      }
+    });
+
+    video.addEventListener('ended', function() {
+      videoWrapper.classList.remove('playing');
+    });
+
+    video.addEventListener('pause', function() {
+      videoWrapper.classList.remove('playing');
+    });
+
+    video.addEventListener('play', function() {
+      videoWrapper.classList.add('playing');
+    });
+  </script>
+</body>
+</html>

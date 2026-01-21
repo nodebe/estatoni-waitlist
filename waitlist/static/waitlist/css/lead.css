@@ -1,0 +1,349 @@
+:root {
+  --primary: hsl(152, 45%, 35%);
+  --primary-light: hsl(152, 45%, 45%);
+  --primary-dark: hsl(152, 45%, 25%);
+  --gold: hsl(38, 92%, 50%);
+  --gold-light: hsl(38, 92%, 60%);
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(0, 0%, 20%);
+  --muted: hsl(0, 0%, 96%);
+  --border: hsl(0, 0%, 89%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* Header Section */
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.main-headline {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.2;
+  color: var(--primary-dark);
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+}
+
+.highlight {
+  color: var(--gold);
+}
+
+.sub-headline {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  color: var(--foreground);
+  margin-bottom: 2rem;
+  font-weight: 600;
+}
+
+/* Video Section */
+.video-section {
+  background: var(--muted);
+  border-radius: 1rem;
+  padding: 2rem;
+  margin-bottom: 3rem;
+  border: 2px solid var(--border);
+}
+
+.video-credits {
+  font-size: 0.75rem;
+  color: #666;
+  text-align: center;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
+.video-credits a {
+  color: #666;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.video-credits a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.video-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.video-wrapper iframe,
+.video-wrapper video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0.5rem;
+}
+
+.video-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Custom Video Controls */
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.3);
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.video-wrapper:hover .video-overlay {
+  opacity: 0.8;
+}
+
+.video-wrapper.playing .video-overlay {
+  opacity: 0;
+}
+
+.play-button {
+  width: 80px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  pointer-events: auto;
+}
+
+.play-button:hover {
+  transform: scale(1.1);
+  background: white;
+}
+
+.play-button svg {
+  width: 32px;
+  height: 32px;
+  fill: var(--primary);
+  margin-left: 4px;
+}
+
+@media (max-width: 640px) {
+  .play-button {
+    width: 60px;
+    height: 60px;
+  }
+
+  .play-button svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* CTA Button */
+.cta-button {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: white;
+  padding: 1.25rem 3rem;
+  border-radius: 0.75rem;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.125rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(59, 130, 105, 0.3);
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  width: 100%;
+  margin: 1.5rem 0;
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 30px rgba(59, 130, 105, 0.4);
+}
+
+/* Benefits Section */
+.benefits-section {
+  background: white;
+  border: 2px solid var(--primary);
+  border-radius: 1rem;
+  padding: 2.5rem 2rem;
+  margin-bottom: 3rem;
+}
+
+.benefits-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  color: var(--primary-dark);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.benefit-item {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  align-items: flex-start;
+}
+
+.benefit-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  background: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-top: 0.25rem;
+}
+
+.benefit-text {
+  flex: 1;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--foreground);
+}
+
+.benefit-text strong {
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+/* Features Grid */
+.features-section {
+  margin-bottom: 3rem;
+}
+
+.features-intro {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 2rem;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.feature-card {
+  background: var(--muted);
+  border-radius: 0.75rem;
+  padding: 1.75rem;
+  border-left: 4px solid var(--gold);
+}
+
+.feature-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.feature-label {
+  font-size: 1rem;
+  color: var(--foreground);
+  line-height: 1.5;
+}
+
+.features-note {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  padding: 2rem;
+  border-radius: 0.75rem;
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.features-note-highlight {
+  display: block;
+  font-size: 1.5rem;
+  margin-top: 0.75rem;
+  color: var(--gold);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 2rem 0;
+  color: #666;
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border);
+  margin-top: 4rem;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .container {
+    padding: 1.5rem 1rem;
+  }
+
+  .video-section {
+    padding: 1.5rem;
+  }
+
+  .benefits-section {
+    padding: 2rem 1.5rem;
+  }
+
+  .cta-button {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-card {
+    padding: 1.5rem;
+  }
+}
